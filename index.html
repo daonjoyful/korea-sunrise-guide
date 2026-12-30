@@ -9,6 +9,9 @@
   <meta property="og:url" content="https://sunrise.dailylife137.com/" />
   <meta property="og:title" content="대한민국 해돋이 명소 통합 가이드 | 일출시각 · 교통편 · 실시간 CCTV" />
   <meta property="og:description" content="기상청 공식 183개 해돋이·해넘이 명소 일출시각, 교통편, 실시간 CCTV 현황, 관측 날씨 통합 원페이지" />
+  <meta property="og:image" content="https://sunrise.dailylife137.com/images/guide-photo-tips.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://sunrise.dailylife137.com/images/guide-photo-tips.jpg" />
   <link rel="canonical" href="https://sunrise.dailylife137.com/" />
   <link rel="alternate" type="application/rss+xml" title="대한민국 해돋이 명소 통합 가이드 RSS" href="https://sunrise.dailylife137.com/rss.xml" />
   <meta name="google-site-verification" content="IAMs_YeZRiIuwtj79bsJ_9QH9g4sCKp0LaX5wGuoMZo" />
@@ -394,33 +397,63 @@
         <!-- Two-Column: Checklist + Nearby & Official Resources -->
         <div class="extras-layout">
           <!-- Interactive Checklist -->
-          <div class="card checklist-card">
-            <div class="card-head">
-              <div>
-                <h3>🎒 해돋이 준비물 체크리스트</h3>
-                <p class="muted-sm">체크 상태는 이 기기에 자동 저장됩니다.</p>
-              </div>
-              <div class="checklist-actions">
-                <span class="progress-badge" id="checklist-progress">0 / 10 완료</span>
-                <button type="button" class="btn-ghost btn-xs" id="checklist-reset">초기화</button>
+          <div class="card card-media checklist-card">
+            <div class="card-thumb-wrap">
+              <img
+                src="/images/prep-gear.jpg"
+                alt="겨울 해돋이 방한 장갑, 보온병, 핫팩, 헤드랜턴, 삼각대 준비물"
+                width="880"
+                height="495"
+                loading="lazy"
+                class="card-thumb-img"
+              />
+              <div class="card-thumb-overlay">
+                <span class="badge badge-gold">방한 · 촬영 · 안전 체크</span>
               </div>
             </div>
-            <div class="progress-bar-wrap" aria-hidden="true">
-              <div class="progress-bar-fill" id="checklist-bar" style="width: 0%"></div>
+            <div class="card-body-pad">
+              <div class="card-head">
+                <div>
+                  <h3>🎒 해돋이 준비물 체크리스트</h3>
+                  <p class="muted-sm">체크 상태는 이 기기에 자동 저장됩니다.</p>
+                </div>
+                <div class="checklist-actions">
+                  <span class="progress-badge" id="checklist-progress">0 / 10 완료</span>
+                  <button type="button" class="btn-ghost btn-xs" id="checklist-reset">초기화</button>
+                </div>
+              </div>
+              <div class="progress-bar-wrap" aria-hidden="true">
+                <div class="progress-bar-fill" id="checklist-bar" style="width: 0%"></div>
+              </div>
+              <div id="checklist-groups" class="checklist-groups"></div>
             </div>
-            <div id="checklist-groups" class="checklist-groups"></div>
           </div>
 
           <!-- Right Column: Nearby Quick Search + Official Links -->
           <div class="extras-side">
-            <div class="card nearby-card">
-              <div class="card-head">
-                <div>
-                  <h3>🧭 선택 명소 주변 바로 찾기</h3>
-                  <p class="muted-sm" id="nearby-spot-label">현재 선택 명소 기준 지도 검색</p>
+            <div class="card card-media nearby-card">
+              <div class="card-thumb-wrap card-thumb-sm">
+                <img
+                  src="/images/prep-morning.jpg"
+                  alt="일출 직후 동해 바다가 보이는 따뜻한 해안 카페와 커피"
+                  width="880"
+                  height="495"
+                  loading="lazy"
+                  class="card-thumb-img"
+                />
+                <div class="card-thumb-overlay">
+                  <span class="badge badge-coral">일출 후 정체 분산 · 편의 연계</span>
                 </div>
               </div>
-              <div class="nearby-grid" id="nearby-links"></div>
+              <div class="card-body-pad">
+                <div class="card-head">
+                  <div>
+                    <h3>🧭 선택 명소 주변 바로 찾기</h3>
+                    <p class="muted-sm" id="nearby-spot-label">현재 선택 명소 기준 지도 검색</p>
+                  </div>
+                </div>
+                <div class="nearby-grid" id="nearby-links"></div>
+              </div>
             </div>
 
             <div class="card resources-card">
@@ -467,43 +500,81 @@
         </div>
 
         <div class="editorial-grid">
-          <article class="card editorial-card">
-            <span class="badge badge-gold">일출 시각 가이드</span>
-            <h3>왜 지역과 고도에 따라 일출 시각이 최대 20분까지 다를까?</h3>
-            <p>
-              지구가 서에서 동으로 자전하기 때문에 경도가 동쪽에 있을수록 해가 먼저 뜹니다. 여기에 <strong>겨울철에는 남동쪽(방위각 약 115~118°)에서 태양이 떠오르므로</strong>
-              같은 동해안이라도 북쪽(강원 고성·속초 07:42~07:43)보다 남동쪽(울산 간절곶 07:31, 포항 호미곶 07:32, 부산 해운대 07:32)이 약 10분 이상 빠릅니다.
-            </p>
-            <p>
-              또한 해발 고도가 높을수록 지평선이 더 멀리 열려 일출이 앞당겨집니다. 지리산 천왕봉(07:29), 한라산 백록담(07:29), 부산 황령산 봉수대(07:28)처럼
-              높은 산 정상에서는 같은 위도의 평지 해변보다 2~4분가량 더 빠르게 첫 해를 맞이할 수 있습니다.
-            </p>
+          <article class="card card-media editorial-card">
+            <div class="card-thumb-wrap">
+              <img
+                src="/images/guide-sunrise-map.jpg"
+                alt="눈 덮인 한국 동해안 절벽과 해안 산맥 너머로 떠오르는 겨울 일출"
+                width="880"
+                height="495"
+                loading="lazy"
+                class="card-thumb-img"
+              />
+              <div class="card-thumb-overlay">
+                <span class="badge badge-gold">일출 시각 가이드</span>
+              </div>
+            </div>
+            <div class="card-body-pad">
+              <h3>왜 지역과 고도에 따라 일출 시각이 최대 20분까지 다를까?</h3>
+              <div class="guide-key-points">
+                <span class="mini-tag mini-tag-accent">남동쪽 일출 (방위각 115~118°)</span>
+                <span class="mini-tag">간절곶 07:31 vs 서울 07:43</span>
+                <span class="mini-tag">산 정상 고도 효과 -2~4분</span>
+              </div>
+              <p>
+                지구가 서에서 동으로 자전하기 때문에 경도가 동쪽에 있을수록 해가 먼저 뜹니다. 여기에 <strong>겨울철에는 남동쪽에서 태양이 떠오르므로</strong>
+                같은 동해안이라도 북쪽(강원 고성·속초 07:42~07:43)보다 남동쪽(울산 간절곶 07:31, 포항 호미곶 07:32, 부산 해운대 07:32)이 약 10분 이상 빠릅니다.
+              </p>
+              <p>
+                또한 해발 고도가 높을수록 지평선이 더 멀리 열려 일출이 앞당겨집니다. 지리산 천왕봉(07:29), 한라산 백록담(07:29), 부산 황령산 봉수대(07:28)처럼
+                높은 산 정상에서는 같은 위도의 평지 해변보다 2~4분가량 더 빠르게 첫 해를 맞이할 수 있습니다.
+              </p>
+            </div>
           </article>
 
-          <article class="card editorial-card">
-            <span class="badge badge-coral">날씨 · 촬영 노하우</span>
-            <h3>구름 낀 날과 영하권 강추위에서 선명한 일출을 담는 요령</h3>
-            <p>
-              하늘 전체가 맑아도 동쪽 수평선 낮게 띠구름(하층운)이나 해무가 끼어 있으면 수평선 위로 바로 뜨는 오메가(Ω) 일출 대신 구름 위로 5~10분 늦게 해가 올라옵니다.
-              출발 2~3시간 전 본 페이지의 <strong>아침 07시 예상 운량</strong>과 <strong>해안·국립공원 실시간 CCTV</strong>를 교차 확인하면 헛걸음을 크게 줄일 수 있습니다.
-            </p>
-            <p>
-              겨울 새벽 바닷바람은 체감온도를 실제 기온보다 5~10℃ 이상 낮춥니다. 스마트폰 배터리는 영하권에서 급격히 소모되므로
-              촬영 직전까지 핫팩을 넣은 안주머니에 보관하고, 태양 노출이 과도하게 날아가지 않도록 화면에서 태양 옆 붉은 하늘을 터치해 노출을 살짝 낮춰 촬영하세요.
-            </p>
+          <article class="card card-media editorial-card">
+            <div class="card-thumb-wrap">
+              <img
+                src="/images/guide-photo-tips.jpg"
+                alt="겨울 바다 해무 사이로 떠오르는 황금빛 오메가 일출과 해안 삼각대 카메라"
+                width="880"
+                height="495"
+                loading="lazy"
+                class="card-thumb-img"
+              />
+              <div class="card-thumb-overlay">
+                <span class="badge badge-coral">날씨 · 촬영 노하우</span>
+              </div>
+            </div>
+            <div class="card-body-pad">
+              <h3>구름 낀 날과 영하권 강추위에서 선명한 일출을 담는 요령</h3>
+              <div class="guide-key-points">
+                <span class="mini-tag mini-tag-accent">운량 30% 이하 관측 최적</span>
+                <span class="mini-tag">배터리 핫팩 안주머니 보온</span>
+                <span class="mini-tag">노출 살짝 낮춰 붉은 여명 강조</span>
+              </div>
+              <p>
+                하늘 전체가 맑아도 동쪽 수평선에 낮게 띠구름(하층운)이나 해무가 끼어 있으면 오메가(Ω) 일출 대신 구름 위로 5~10분 늦게 해가 올라옵니다.
+                출발 2~3시간 전 본 페이지의 <strong>실시간 기상 지도(운량)</strong>와 <strong>실시간 CCTV 뷰어</strong>를 교차 확인하면 헛걸음을 크게 줄일 수 있습니다.
+              </p>
+              <p>
+                겨울 새벽 바닷바람은 체감온도를 실제 기온보다 5~10℃ 이상 낮춥니다. 스마트폰 배터리는 영하권에서 급격히 소모되므로
+                촬영 직전까지 핫팩을 넣은 안주머니에 보관하고, 화면에서 태양 옆 붉은 하늘을 터치해 노출을 살짝 낮춰 촬영하세요.
+              </p>
+            </div>
           </article>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Q. 대한민국에서 새해 일출이 가장 빠른 해돋이 명소는 어디인가요?</summary>
+            <summary><span class="faq-q-wrap"><span class="faq-num">Q1</span>대한민국에서 새해 일출이 가장 빠른 해돋이 명소는 어디인가요?</span></summary>
             <p>
               도서 지역으로는 독도와 울릉도(저동항 07:31)가 가장 빠르며, 육지 해안 기준으로는 울산 대왕암공원(07:30)·간절곶(07:31), 포항 호미곶(07:32), 부산 해운대(07:32) 순입니다.
               산악 고지대인 부산 황령산·구덕산(07:28)과 지리산 천왕봉·한라산 백록담(07:29)은 고도 효과로 육지 해변보다 더 빠르게 일출이 시작됩니다.
             </p>
           </details>
           <details class="faq-item">
-            <summary>Q. 정동진·호미곶·간절곶·향일암 새벽 교통 정체는 어떻게 피하나요?</summary>
+            <summary><span class="faq-q-wrap"><span class="faq-num">Q2</span>정동진·호미곶·간절곶·향일암 새벽 교통 정체는 어떻게 피하나요?</span></summary>
             <p>
               정동진은 7번 국도 정체가 극심하므로 <strong>KTX-이음 정동진역 직통 열차</strong>가 가장 안전합니다.
               울산 간절곶은 동해선 광역전철 <strong>서생역</strong>에서 하차해 셔틀이나 택시로 연계하면 차량 통제 구간을 우회하기 쉽습니다.
@@ -511,7 +582,7 @@
             </p>
           </details>
           <details class="faq-item">
-            <summary>Q. 해넘이(12/31 일몰)와 해돋이(1/1 일출)를 한 곳에서 모두 볼 수 있는 곳은?</summary>
+            <summary><span class="faq-q-wrap"><span class="faq-num">Q3</span>해넘이(12/31 일몰)와 해돋이(1/1 일출)를 한 곳에서 모두 볼 수 있는 곳은?</span></summary>
             <p>
               서해안 돌출 지형인 <strong>충남 당진 왜목마을</strong>과 <strong>서천 마량진항(마량포구)</strong>, 그리고 한반도 최남단 <strong>전남 해남 땅끝전망대</strong> 일대는
               서쪽 바다의 해넘이와 동쪽·남쪽 바다의 해돋이를 하루 간격으로 같은 여행지에서 모두 감상할 수 있습니다.
@@ -519,7 +590,7 @@
             </p>
           </details>
           <details class="faq-item">
-            <summary>Q. 수도권에서 지하철로 당일 새벽 해돋이를 보기 좋은 명소는 어디인가요?</summary>
+            <summary><span class="faq-q-wrap"><span class="faq-num">Q4</span>수도권에서 지하철로 당일 새벽 해돋이를 보기 좋은 명소는 어디인가요?</span></summary>
             <p>
               서울 5호선 아차산역에서 도보 35~45분 거리인 <strong>아차산 고구려정(07:44)</strong>, 6호선 월드컵경기장역 인근 <strong>하늘공원(07:45)</strong>,
               충무로·동대입구역에서 오르는 <strong>남산 팔각정(07:43)</strong>, 경의중앙선 응봉역 바로 앞 <strong>응봉산 팔각정(07:45)</strong>이

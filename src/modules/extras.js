@@ -47,11 +47,15 @@ export class ExtrasSection {
   }
 
   renderTimeline() {
+    const stepIcons = ['🚗', '🌅', '📸', '☕'];
     this.els.timeline.innerHTML = this.data.timeline
       .map(
-        (step) => `
-        <div class="timeline-step">
-          <span class="timeline-offset">${escapeHtml(step.offset)}</span>
+        (step, idx) => `
+        <div class="timeline-step timeline-step-${idx + 1}">
+          <div class="timeline-top-row">
+            <span class="timeline-offset">${escapeHtml(step.offset)}</span>
+            <span class="timeline-icon" aria-hidden="true">${stepIcons[idx] || '☀'}</span>
+          </div>
           <h3>${escapeHtml(step.title)}</h3>
           <p>${escapeHtml(step.desc)}</p>
         </div>
