@@ -1396,6 +1396,39 @@ select {
   color: var(--text-muted);
 }
 
+/* Manual AdSense Display Slots */
+.ad-slot-band {
+  padding: 1.35rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.ad-slot-band.ad-slot-alt {
+  background: var(--bg-alt);
+}
+.ad-slot-shell {
+  width: min(1020px, 100%);
+  margin-inline: auto;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  min-height: 116px;
+}
+.ad-slot-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.ad-slot-shell ins.adsbygoogle {
+  display: block;
+  min-height: 90px;
+}
+
 /* Editorial & FAQ Section */
 .editorial-grid {
   display: grid;

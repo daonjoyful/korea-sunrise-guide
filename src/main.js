@@ -149,9 +149,23 @@ function initHeroSearch(allSpots, onSelectSpot) {
   });
 }
 
+function initManualAdSlots() {
+  const slots = document.querySelectorAll('ins.adsbygoogle[data-ad-slot]');
+  if (!slots.length) return;
+  window.adsbygoogle = window.adsbygoogle || [];
+  slots.forEach(() => {
+    try {
+      window.adsbygoogle.push({});
+    } catch {
+      // Ignore ad-blocker or duplicate push errors
+    }
+  });
+}
+
 function bootstrap() {
   initThemeToggle();
   initCountdown();
+  initManualAdSlots();
 
   const spotsMap = new Map(spotsData.spots.map((s) => [s.id, s]));
 
