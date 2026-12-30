@@ -38,8 +38,8 @@ export async function fetchSpotWeather(lat, lon) {
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,apparent_temperature,wind_speed_10m,cloud_cover` +
-    `&hourly=temperature_2m,cloud_cover,precipitation_probability` +
-    `&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=2`;
+    `&hourly=temperature_2m,apparent_temperature,cloud_cover,precipitation_probability,wind_speed_10m` +
+    `&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=3`;
 
   const res = await fetch(url);
   if (!res.ok) {
@@ -47,7 +47,6 @@ export async function fetchSpotWeather(lat, lon) {
   }
   const data = await res.json();
 
-  // 다음 아침 07:00 시점 찾기
   const times = data.hourly?.time || [];
   const now = new Date();
   let morningIdx = times.findIndex((t) => t.endsWith('T07:00') && new Date(t + '+09:00') > now);
@@ -60,6 +59,24 @@ export async function fetchSpotWeather(lat, lon) {
   const morningPrecip = morningIdx >= 0 ? data.hourly.precipitation_probability?.[morningIdx] : 0;
   const morningLabel = morningIdx >= 0 ? times[morningIdx].replace('T', ' ').slice(5, 16) : '다음 일출 무렵';
 
+  // Build dawn hourly timeline (04:00 ~ 09:00 around the target sunrise morning)
+  const dawnSlots = [];
+  if (morningIdx >= 3) {
+    const startIdx = Math.max(0, morningIdx - 3); // 04:00
+    const endIdx = Math.min(times.length - 1, morningIdx + 2); // 09:00
+    for (let i = startIdx; i <= endIdx; i++) {
+      dawnSlots.push({
+        hour: times[i].slice(11, 16),
+        isPeak: i === morningIdx,
+        temp: data.hourly.temperature_2m?.[i],
+        feels: data.hourly.apparent_temperature?.[i],
+        cloud: data.hourly.cloud_cover?.[i] ?? 0,
+        precip: data.hourly.precipitation_probability?.[i] ?? 0,
+        wind: data.hourly.wind_speed_10m?.[i]
+      });
+    }
+  }
+
   const result = {
     currentTemp: data.current?.temperature_2m,
     feelsLike: data.current?.apparent_temperature,
@@ -69,9 +86,23 @@ export async function fetchSpotWeather(lat, lon) {
     morningTemp,
     morningCloud,
     morningPrecip,
+    dawnSlots,
     quality: evaluateSunriseQuality(morningCloud, morningPrecip)
   };
 
   weatherCache.set(key, result);
   return result;
+}
+
+export function buildWindyEmbedUrl(lat, lon, overlay = 'clouds') {
+  const safeLat = Number.isFinite(lat) ? lat.toFixed(3) : '37.691';
+  const safeLon = Number.isFinite(lon) ? lon.toFixed(3) : '129.034';
+  const allowed = new Set(['clouds', 'temp', 'wind', 'rain', 'waves']);
+  const layer = allowed.has(overlay) ? overlay : 'clouds';
+  return (
+    `https://embed.windy.com/embed.html?type=map&location=coordinates` +
+    `&metricRain=mm&metricTemp=%C2%B0C&metricWind=m/s&zoom=8` +
+    `&overlay=${layer}&product=ecmwf&level=surface` +
+    `&lat=${safeLat}&lon=${safeLon}&detailLat=${safeLat}&detailLon=${safeLon}&marker=true`
+  );
 }

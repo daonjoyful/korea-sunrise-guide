@@ -1,4 +1,11 @@
-import { fetchSpotWeather } from './weather.js';
+import { fetchSpotWeather, buildWindyEmbedUrl } from './weather.js';
+import {
+  ORIGIN_PRESETS,
+  geocodeKoreanOrigin,
+  fetchDrivingRoute,
+  formatDurationKo,
+  computeRecommendedDeparture
+} from './routing.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -55,7 +62,11 @@ export class SpotExplorer {
       query: '',
       sort: 'sunrise',
       selectedId: '1000011', // 기본 선택: 정동진 모래시계공원
-      userCoords: null
+      userCoords: null,
+      mapMode: 'spots', // 'spots' | 'weather'
+      windyOverlay: 'clouds',
+      activeOrigin: null,
+      activeRoute: null
     };
 
     this.els = {
@@ -68,7 +79,14 @@ export class SpotExplorer {
       locationStatus: document.getElementById('location-status'),
       spotList: document.getElementById('spot-list'),
       detailCard: document.getElementById('spot-detail'),
-      mapCaption: document.getElementById('map-caption')
+      mapCaption: document.getElementById('map-caption'),
+      mapModeBtns: document.querySelectorAll('[data-map-mode]'),
+      radarToggleBtn: document.getElementById('radar-toggle-btn'),
+      leafletWrap: document.getElementById('sunrise-map'),
+      weatherMapWrap: document.getElementById('weather-map-wrap'),
+      windyIframe: document.getElementById('windy-map-iframe'),
+      windyLayerBtns: document.querySelectorAll('[data-windy-layer]'),
+      mapLegend: document.getElementById('map-legend')
     };
 
     this.bindEvents();
@@ -114,9 +132,74 @@ export class SpotExplorer {
     this.els.locateBtn.addEventListener('click', () => {
       this.requestGeolocation();
     });
+
+    // Map view mode tabs (명소·경로 지도 vs 실시간 기상 지도)
+    this.els.mapModeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.setMapMode(btn.dataset.mapMode);
+      });
+    });
+
+    // Windy weather layer switcher
+    this.els.windyLayerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.state.windyOverlay = btn.dataset.windyLayer;
+        this.els.windyLayerBtns.forEach((b) => {
+          b.classList.toggle('active', b.dataset.windyLayer === this.state.windyOverlay);
+        });
+        this.syncWindyMap(this.getSelectedSpot());
+      });
+    });
+
+    // RainViewer precipitation radar toggle on Leaflet map
+    this.els.radarToggleBtn?.addEventListener('click', async () => {
+      const btn = this.els.radarToggleBtn;
+      const nextEnable = !this.map.radarEnabled;
+      btn.disabled = true;
+      btn.textContent = nextEnable ? '🌧 레이더 로딩...' : '🌧 강수 레이더 OFF';
+      try {
+        const res = await this.map.toggleRadar(nextEnable);
+        btn.classList.toggle('active', res.enabled);
+        btn.textContent = res.enabled ? `🌧 강수 레이더 ON (${res.label})` : '🌧 강수 레이더';
+      } catch {
+        btn.textContent = '🌧 레이더 일시 오류';
+      } finally {
+        btn.disabled = false;
+      }
+    });
   }
 
-  requestGeolocation() {
+  setMapMode(mode) {
+    if (!['spots', 'weather'].includes(mode)) return;
+    this.state.mapMode = mode;
+    this.els.mapModeBtns.forEach((b) => {
+      const active = b.dataset.mapMode === mode;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+
+    const isWeather = mode === 'weather';
+    if (this.els.leafletWrap) this.els.leafletWrap.hidden = isWeather;
+    if (this.els.weatherMapWrap) this.els.weatherMapWrap.hidden = !isWeather;
+    if (this.els.radarToggleBtn) this.els.radarToggleBtn.hidden = isWeather;
+    if (this.els.mapLegend) this.els.mapLegend.hidden = isWeather;
+
+    if (isWeather) {
+      this.syncWindyMap(this.getSelectedSpot());
+    } else {
+      this.map.invalidateSize();
+    }
+  }
+
+  syncWindyMap(spot) {
+    if (!spot || !this.els.windyIframe || this.state.mapMode !== 'weather') return;
+    const nextUrl = buildWindyEmbedUrl(spot.lat, spot.lon, this.state.windyOverlay);
+    if (this.els.windyIframe.src !== nextUrl) {
+      this.els.windyIframe.src = nextUrl;
+    }
+  }
+
+  requestGeolocation(onReady) {
     if (!navigator.geolocation) {
       this.els.locationStatus.textContent = '이 브라우저는 위치 기능을 지원하지 않습니다.';
       return;
@@ -125,11 +208,14 @@ export class SpotExplorer {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         this.state.userCoords = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        this.state.sort = 'distance';
-        this.els.sortSelect.value = 'distance';
+        if (!onReady) {
+          this.state.sort = 'distance';
+          this.els.sortSelect.value = 'distance';
+        }
         this.els.locationStatus.textContent = '내 위치 거리 계산 적용됨';
         this.renderListAndMap();
         this.renderDetail(this.getSelectedSpot());
+        onReady?.({ id: 'my-location', label: '내 현재 위치', lat: pos.coords.latitude, lon: pos.coords.longitude });
       },
       () => {
         this.els.locationStatus.textContent = '위치 권한이 거부되었습니다.';
@@ -227,6 +313,9 @@ export class SpotExplorer {
     }
 
     this.state.selectedId = target.id;
+    this.state.activeRoute = null;
+    this.map.clearRoute();
+
     this.renderAll({ flyToSelected: !options.fromMap });
 
     if (options.scrollIntoView) {
@@ -240,6 +329,7 @@ export class SpotExplorer {
     this.renderDetail(selected);
     if (selected) {
       this.map.focusSpot(selected, flyToSelected);
+      this.syncWindyMap(selected);
       this.onSpotChange?.(selected);
     }
   }
@@ -250,8 +340,8 @@ export class SpotExplorer {
     this.els.resultCount.textContent = `총 ${spots.length}개 ${labelType} 명소`;
     this.els.mapCaption.textContent =
       this.state.region === '전체'
-        ? `전국 ${labelType} 명소 지도 (${spots.length}곳)`
-        : `${this.state.region} ${labelType} 명소 지도 (${spots.length}곳)`;
+        ? `전국 ${labelType} 명소 (${spots.length}곳)`
+        : `${this.state.region} ${labelType} (${spots.length}곳)`;
 
     if (spots.length === 0) {
       this.els.spotList.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">조건에 맞는 명소가 없습니다. 검색어나 권역 필터를 조정해 보세요.</div>`;
@@ -298,6 +388,59 @@ export class SpotExplorer {
     this.map.renderSpots(spots, this.state.selectedId);
   }
 
+  async runInPageRoute(origin, spot) {
+    const outputEl = document.getElementById('route-result-box');
+    if (!outputEl || !spot) return;
+
+    this.state.activeOrigin = origin;
+    this.setMapMode('spots');
+    outputEl.innerHTML = `<p class="route-status-msg">🚗 <strong>${escapeHtml(origin.label)}</strong> → <strong>${escapeHtml(spot.name)}</strong> 실시간 도로 경로 계산 중...</p>`;
+
+    try {
+      const route = await fetchDrivingRoute(origin, spot);
+      if (this.state.selectedId !== spot.id) return;
+      this.state.activeRoute = route;
+      this.map.drawRoute(route);
+
+      const depart = computeRecommendedDeparture(spot.sunriseMinutes, route.durationMin, 60);
+      const peakMin = route.durationMin + 45;
+      const roadHtml = route.roads.length
+        ? `<div class="route-roads"><span>주요 경유 도로:</span> ${route.roads.map((r) => `<span class="mini-tag">${escapeHtml(r)}</span>`).join('')}</div>`
+        : '';
+
+      outputEl.innerHTML = `
+        <div class="route-kpi-grid">
+          <div class="route-kpi">
+            <span>예상 주행 거리</span>
+            <strong>${route.distanceKm} km</strong>
+          </div>
+          <div class="route-kpi">
+            <span>평소 소요시간 (혼잡 시)</span>
+            <strong>${escapeHtml(formatDurationKo(route.durationMin))} <small>(~${escapeHtml(formatDurationKo(peakMin))})</small></strong>
+          </div>
+          <div class="route-kpi route-kpi-accent">
+            <span>일출 60분 전 도착 추천 출발</span>
+            <strong>${depart ? escapeHtml(depart.text) : '일출 시각 기준 계산'}</strong>
+          </div>
+        </div>
+        ${roadHtml}
+        <div class="route-foot-bar">
+          <span class="muted-xs">위 지도에 주행 경로선이 표시되었습니다. 연말연시 새벽에는 정체 여유(+30~60분)를 권장합니다.</span>
+          <button type="button" class="btn-ghost btn-xs" id="clear-route-btn">경로 지우기</button>
+        </div>
+      `;
+
+      outputEl.querySelector('#clear-route-btn')?.addEventListener('click', () => {
+        this.state.activeRoute = null;
+        this.map.clearRoute();
+        this.map.focusSpot(spot, true);
+        outputEl.innerHTML = `<p class="route-status-msg">출발지를 선택하면 위 지도에 실제 주행 경로와 추천 출발 시각이 바로 표시됩니다.</p>`;
+      });
+    } catch (err) {
+      outputEl.innerHTML = `<p class="route-status-msg route-error">⚠️ ${escapeHtml(err.message || '경로 계산에 실패했습니다.')}</p>`;
+    }
+  }
+
   async renderDetail(spot) {
     if (!spot) return;
     const links = buildExternalLinks(spot);
@@ -321,6 +464,10 @@ export class SpotExplorer {
     const sunsetCells = spot.sunset
       .map((t, i) => `<td class="${spot.type === 'sunset' && i === 2 ? 'highlight-col' : ''}">${escapeHtml(t)}</td>`)
       .join('');
+
+    const presetButtons = ORIGIN_PRESETS.map(
+      (p) => `<button type="button" class="origin-chip" data-origin-id="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
+    ).join('');
 
     this.els.detailCard.innerHTML = `
       <div class="detail-head">
@@ -374,6 +521,25 @@ export class SpotExplorer {
         </div>
       </div>
 
+      <!-- In-Page Route & Departure Time Calculator -->
+      <div class="sub-box route-box">
+        <h4>
+          <span>🚗 인페이지 길찾기 &amp; 추천 출발시각</span>
+          <span class="muted-xs">이탈 없이 지도 위에 바로 경로 표시</span>
+        </h4>
+        <div class="origin-bar">
+          <button type="button" class="origin-chip origin-chip-gps" id="route-my-location">📍 내 현재 위치</button>
+          ${presetButtons}
+        </div>
+        <form class="origin-search-form" id="route-search-form">
+          <input type="text" id="route-origin-input" placeholder="직접 출발지 입력 (예: 판교역, 천안, 울산역, 청주)" autocomplete="off" />
+          <button type="submit" class="btn-primary btn-xs">지도에 경로 표시</button>
+        </form>
+        <div id="route-result-box" class="route-result-box">
+          <p class="route-status-msg">출발지를 선택하면 위 지도에 실제 주행 경로와 일출 60분 전 도착 기준 추천 출발 시각이 바로 표시됩니다.</p>
+        </div>
+      </div>
+
       ${
         curatedTransport
           ? `
@@ -387,12 +553,53 @@ export class SpotExplorer {
       }
 
       <div class="detail-actions">
-        <a href="${links.kakaoRoute}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">🗺 카카오맵 길찾기</a>
-        <a href="${links.naverSearch}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">🧭 네이버지도 보기</a>
-        <a href="${links.kmaLocal}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">🌦 기상청 동네예보</a>
-        <button type="button" class="btn-outline btn-sm" id="jump-cctv-btn">📹 관련 CCTV 확인 ↓</button>
+        <button type="button" class="btn-primary btn-sm" id="open-weather-map-btn">☁️ 지도 실시간 날씨 보기</button>
+        <button type="button" class="btn-outline btn-sm" id="jump-cctv-btn">📺 실시간 CCTV 바로보기 ↓</button>
+        <a href="${links.kakaoRoute}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">🗺 카카오맵 앱 내비 ↗</a>
+        <a href="${links.naverSearch}" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">🧭 네이버지도 ↗</a>
+        <a href="${links.kmaLocal}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-sm">🌦 기상청 동네예보 ↗</a>
       </div>
     `;
+
+    // Wire in-page route events
+    this.els.detailCard.querySelector('#route-my-location')?.addEventListener('click', () => {
+      if (this.state.userCoords) {
+        this.runInPageRoute({ id: 'my-location', label: '내 현재 위치', ...this.state.userCoords }, spot);
+      } else {
+        this.requestGeolocation((origin) => this.runInPageRoute(origin, spot));
+      }
+    });
+
+    this.els.detailCard.querySelectorAll('[data-origin-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = ORIGIN_PRESETS.find((p) => p.id === btn.dataset.originId);
+        if (preset) {
+          this.els.detailCard.querySelectorAll('.origin-chip').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          this.runInPageRoute(preset, spot);
+        }
+      });
+    });
+
+    this.els.detailCard.querySelector('#route-search-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = this.els.detailCard.querySelector('#route-origin-input');
+      const query = input?.value.trim();
+      if (!query) return;
+      const out = document.getElementById('route-result-box');
+      if (out) out.innerHTML = `<p class="route-status-msg">🔍 "${escapeHtml(query)}" 위치 찾는 중...</p>`;
+      try {
+        const origin = await geocodeKoreanOrigin(query);
+        await this.runInPageRoute(origin, spot);
+      } catch (err) {
+        if (out) out.innerHTML = `<p class="route-status-msg route-error">⚠️ ${escapeHtml(err.message)}</p>`;
+      }
+    });
+
+    this.els.detailCard.querySelector('#open-weather-map-btn')?.addEventListener('click', () => {
+      this.setMapMode('weather');
+      document.getElementById('map-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
     this.els.detailCard.querySelector('#jump-transport-btn')?.addEventListener('click', () => {
       this.onJumpTransport?.(spot.id);
@@ -401,13 +608,36 @@ export class SpotExplorer {
       this.onJumpCctv?.(spot);
     });
 
-    // 비동기 실시간 기상 데이터 로드
+    // 비동기 실시간 기상 데이터 + 새벽 04~09시 타임라인 로드
     const currentSpotId = spot.id;
     try {
       const w = await fetchSpotWeather(spot.lat, spot.lon);
-      if (this.state.selectedId !== currentSpotId) return; // 다른 명소로 이미 전환됨
+      if (this.state.selectedId !== currentSpotId) return;
       const weatherBox = document.getElementById('spot-weather-box');
       if (!weatherBox) return;
+
+      const dawnHtml = w.dawnSlots?.length
+        ? `
+          <div class="dawn-timeline">
+            <div class="dawn-timeline-head">새벽 시간대별 기온 · 운량 (${escapeHtml(w.morningLabel.slice(0, 5))})</div>
+            <div class="dawn-slots">
+              ${w.dawnSlots
+                .map(
+                  (slot) => `
+                  <div class="dawn-slot ${slot.isPeak ? 'peak' : ''}">
+                    <span class="dawn-hr">${escapeHtml(slot.hour)}</span>
+                    <strong>${slot.temp != null ? `${Math.round(slot.temp)}°` : '-'}</strong>
+                    <div class="cloud-bar-track" title="운량 ${slot.cloud}%">
+                      <div class="cloud-bar-fill" style="height:${Math.max(10, slot.cloud)}%"></div>
+                    </div>
+                    <span class="dawn-cloud">☁ ${slot.cloud}%</span>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          </div>`
+        : '';
 
       weatherBox.innerHTML = `
         <h4>
@@ -423,15 +653,8 @@ export class SpotExplorer {
             <span>풍속 / 현재 운량</span>
             <strong>${w.windSpeed != null ? `${w.windSpeed.toFixed(1)} m/s` : '-'} · ${w.currentCloud ?? '-'}%</strong>
           </div>
-          <div class="weather-metric">
-            <span>일출 무렵(${escapeHtml(w.morningLabel)}) 기온</span>
-            <strong>${w.morningTemp != null ? `${w.morningTemp.toFixed(1)}℃` : '-'}</strong>
-          </div>
-          <div class="weather-metric">
-            <span>일출 무렵 운량 / 강수</span>
-            <strong>${w.morningCloud ?? '-'}% · ${w.morningPrecip ?? 0}%</strong>
-          </div>
         </div>
+        ${dawnHtml}
         <p class="weather-forecast-note">${escapeHtml(w.quality.detail)}</p>
       `;
     } catch {
@@ -443,7 +666,7 @@ export class SpotExplorer {
             <span>🌤 실시간 날씨</span>
             <span class="badge badge-warn">직접 확인</span>
           </h4>
-          <p class="weather-forecast-note">실시간 기상 API 응답이 지연되고 있습니다. 아래 <strong>기상청 동네예보</strong> 버튼을 눌러 최신 날씨를 확인하세요.</p>
+          <p class="weather-forecast-note">실시간 기상 API 응답이 지연되고 있습니다. 상단 <strong>실시간 기상 지도</strong> 탭 또는 기상청 동네예보를 확인하세요.</p>
         `;
       }
     }

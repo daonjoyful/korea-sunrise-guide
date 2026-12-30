@@ -255,16 +255,41 @@
 
           <!-- Right: Map + Selected Spot Detail -->
           <div class="explorer-main">
-            <div class="map-card">
+            <div class="map-card" id="map-card">
               <div class="map-toolbar">
-                <span class="map-title" id="map-caption">전국 해돋이 명소 지도</span>
-                <div class="map-legend">
-                  <span><i class="dot dot-sunrise"></i> 해돋이</span>
-                  <span><i class="dot dot-sunset"></i> 해넘이</span>
-                  <span><i class="dot dot-selected"></i> 선택</span>
+                <div class="map-toolbar-left">
+                  <div class="map-mode-switch" role="tablist" aria-label="지도 보기 전환">
+                    <button type="button" class="map-mode-btn active" data-map-mode="spots" role="tab" aria-selected="true">📍 명소 · 경로 지도</button>
+                    <button type="button" class="map-mode-btn" data-map-mode="weather" role="tab" aria-selected="false">☁️ 실시간 기상 지도</button>
+                  </div>
+                  <span class="map-title" id="map-caption">전국 해돋이 명소 (134곳)</span>
+                </div>
+                <div class="map-toolbar-right">
+                  <button type="button" class="btn-outline btn-xs radar-btn" id="radar-toggle-btn" title="실시간 강수 레이더 오버레이 켜기/끄기">🌧 강수 레이더</button>
+                  <div class="map-legend" id="map-legend">
+                    <span><i class="dot dot-sunrise"></i> 해돋이</span>
+                    <span><i class="dot dot-sunset"></i> 해넘이</span>
+                    <span><i class="dot dot-selected"></i> 선택</span>
+                  </div>
                 </div>
               </div>
               <div id="sunrise-map" class="map-canvas" role="application" aria-label="전국 해돋이 명소 인터랙티브 지도"></div>
+              <div id="weather-map-wrap" class="weather-map-wrap" hidden>
+                <div class="windy-layer-bar" role="group" aria-label="기상 지도 레이어 선택">
+                  <button type="button" class="chip active" data-windy-layer="clouds">☁️ 구름(운량)</button>
+                  <button type="button" class="chip" data-windy-layer="temp">🌡 기온</button>
+                  <button type="button" class="chip" data-windy-layer="wind">💨 바람</button>
+                  <button type="button" class="chip" data-windy-layer="rain">🌧 강수·눈</button>
+                  <button type="button" class="chip" data-windy-layer="waves">🌊 파고</button>
+                </div>
+                <iframe
+                  id="windy-map-iframe"
+                  class="windy-iframe"
+                  title="선택 명소 실시간 기상 지도 (Windy)"
+                  loading="lazy"
+                  frameborder="0"
+                ></iframe>
+              </div>
             </div>
 
             <!-- Selected Spot Detail Card -->
@@ -336,6 +361,9 @@
             </p>
           </div>
         </div>
+
+        <!-- In-Page Live CCTV Video Player -->
+        <div class="card live-studio-card" id="cctv-live-player"></div>
 
         <!-- Selected Spot Dynamic CCTV Banner -->
         <div class="selected-context-banner" id="cctv-spot-banner"></div>

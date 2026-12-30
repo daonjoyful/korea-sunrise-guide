@@ -1,4 +1,83 @@
 {
+  "liveStreams": [
+    {
+      "id": "live-ganjeolgot",
+      "videoId": "HX8EacYLYCg",
+      "title": "울산 간절곶 등대 24시 실시간",
+      "region": "울산 울주",
+      "provider": "울산지방해양수산청 공식",
+      "lat": 35.3587,
+      "lon": 129.3609,
+      "spotIds": ["1000089", "1000090", "1000091", "1000092"],
+      "desc": "한반도 육지 최조 일출권 울산 간절곶 등대와 동해 수평선 구름 상태를 24시간 실시간으로 송출합니다."
+    },
+    {
+      "id": "live-homigot",
+      "videoId": "r06QHbh05qM",
+      "title": "포항 호미곶 해맞이광장 (상생의 손)",
+      "region": "경북 포항",
+      "provider": "KT GiGAeyes Live TV",
+      "lat": 36.0772,
+      "lon": 129.5688,
+      "spotIds": ["1000056", "1000057", "1000051", "1000052"],
+      "desc": "호미곶 해맞이광장과 상생의 손 앞바다의 실시간 현장 인파, 파도, 구름 상태를 바로 확인합니다."
+    },
+    {
+      "id": "live-gangneung",
+      "videoId": "YdIEGiAV9hU",
+      "title": "강릉 강문·경포 해변 일출 실시간",
+      "region": "강원 강릉",
+      "provider": "KT GiGAeyes Live TV",
+      "lat": 37.7955,
+      "lon": 128.9181,
+      "spotIds": ["1000010", "1000011", "1000012", "1000016"],
+      "desc": "강릉 동해안 해변의 실시간 기상과 수평선 시정, 일출 상황을 24시간 고화질로 제공합니다."
+    },
+    {
+      "id": "live-sokcho",
+      "videoId": "fehpiqUmdl0",
+      "title": "속초 동해바다 실시간 라이브",
+      "region": "강원 속초",
+      "provider": "속초바다 실시간",
+      "lat": 38.1905,
+      "lon": 128.6033,
+      "spotIds": ["1000006", "1000007", "1000008", "1000009", "1000017", "1000001"],
+      "desc": "속초·고성·양양 동해북부 해안의 실시간 파고, 하늘 상태, 일출 시야를 확인합니다."
+    },
+    {
+      "id": "live-haeundae",
+      "videoId": "veNquzwc_TY",
+      "title": "부산 해운대해수욕장 4K 실시간",
+      "region": "부산 해운대",
+      "provider": "Busan Haeundae Live",
+      "lat": 35.1587,
+      "lon": 129.1604,
+      "spotIds": ["1000084", "1000086", "1000088"],
+      "desc": "해운대 백사장과 달맞이고개 방면 동해 수평선의 실시간 4K 라이브 영상입니다."
+    },
+    {
+      "id": "live-gwangalli",
+      "videoId": "UYUDqPD8uCM",
+      "title": "부산 광안대교 · 광안리 실시간",
+      "region": "부산 수영",
+      "provider": "KT GiGAeyes Live TV",
+      "lat": 35.1532,
+      "lon": 129.1189,
+      "spotIds": ["1000087", "1000083", "1000085"],
+      "desc": "광안대교 교통 흐름과 광안리 해변 일출·야경 시야를 24시간 실시간으로 확인합니다."
+    },
+    {
+      "id": "live-daegu-gyeongbuk",
+      "videoId": "8YYDXe3rmho",
+      "title": "대구·경북 실시간 시티 라이브",
+      "region": "대구·경북",
+      "provider": "TBC 뉴스 공식",
+      "lat": 35.8714,
+      "lon": 128.6014,
+      "spotIds": ["1000058", "1000059", "1000060", "1000063"],
+      "desc": "대구·경북권 하늘 상태, 시정, 구름량을 방송사 공식 라이브로 실시간 확인합니다."
+    }
+  ],
   "categories": [
     { "id": "all", "label": "전체 CCTV" },
     { "id": "coastal", "label": "해안·명소 현장" },
