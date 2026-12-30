@@ -659,14 +659,22 @@ function bindEvents() {
   document.getElementById('logout-btn').addEventListener('click', async () => {
     await api('/api/admin/auth', { method: 'DELETE' }).catch(() => {});
     clearInterval(state.autoRefreshTimer);
-    document.getElementById('admin-shell').hidden = true;
-    document.getElementById('login-screen').hidden = false;
+    const loginEl = document.getElementById('login-screen');
+    const shellEl = document.getElementById('admin-shell');
+    shellEl.hidden = true;
+    shellEl.style.display = 'none';
+    loginEl.hidden = false;
+    loginEl.style.display = 'grid';
   });
 }
 
 async function enterAdmin() {
-  document.getElementById('login-screen').hidden = true;
-  document.getElementById('admin-shell').hidden = false;
+  const loginEl = document.getElementById('login-screen');
+  const shellEl = document.getElementById('admin-shell');
+  loginEl.hidden = true;
+  loginEl.style.display = 'none';
+  shellEl.hidden = false;
+  shellEl.style.display = 'grid';
   await Promise.all([loadSettings(), loadAnalytics('full')]);
   setupAutoRefresh();
 }
@@ -717,7 +725,12 @@ async function init() {
   } catch {
     // not logged in
   }
-  document.getElementById('login-screen').hidden = false;
+  const loginEl = document.getElementById('login-screen');
+  const shellEl = document.getElementById('admin-shell');
+  shellEl.hidden = true;
+  shellEl.style.display = 'none';
+  loginEl.hidden = false;
+  loginEl.style.display = 'grid';
 }
 
 init();
