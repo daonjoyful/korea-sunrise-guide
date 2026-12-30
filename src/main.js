@@ -10,6 +10,7 @@ import { SpotExplorer, escapeHtml } from './modules/explorer.js';
 import { TransportSection } from './modules/transport.js';
 import { CctvSection } from './modules/cctv.js';
 import { ExtrasSection } from './modules/extras.js';
+import { fetchPublicConfig, loadGa4Script, trackEvent } from './modules/analytics.js';
 
 const THEME_KEY = 'korea-sunrise-theme';
 
@@ -116,6 +117,8 @@ function initHeroSearch(allSpots, onSelectSpot) {
     resultsEl.querySelectorAll('.search-result-item').forEach((btn) => {
       btn.addEventListener('click', () => {
         resultsEl.hidden = true;
+        const picked = allSpots.find((x) => x.id === btn.dataset.pickId);
+        trackEvent('search', { spotId: picked?.id || '', spotName: picked?.name || '', extra: input.value.trim() });
         input.value = '';
         onSelectSpot(btn.dataset.pickId, { scrollIntoView: true });
       });
@@ -127,6 +130,7 @@ function initHeroSearch(allSpots, onSelectSpot) {
     if (e.key === 'Enter' && currentMatches.length > 0) {
       e.preventDefault();
       resultsEl.hidden = true;
+      trackEvent('search', { spotId: currentMatches[0].id, spotName: currentMatches[0].name, extra: input.value.trim() });
       onSelectSpot(currentMatches[0].id, { scrollIntoView: true });
     } else if (e.key === 'Escape') {
       resultsEl.hidden = true;
@@ -136,6 +140,7 @@ function initHeroSearch(allSpots, onSelectSpot) {
   searchBtn?.addEventListener('click', () => {
     if (currentMatches.length > 0) {
       resultsEl.hidden = true;
+      trackEvent('search', { spotId: currentMatches[0].id, spotName: currentMatches[0].name, extra: input.value.trim() });
       onSelectSpot(currentMatches[0].id, { scrollIntoView: true });
     } else {
       document.getElementById('explorer')?.scrollIntoView({ behavior: 'smooth' });
@@ -162,14 +167,51 @@ function initManualAdSlots() {
   });
 }
 
+function renderSiteNotice(notice) {
+  if (!notice?.enabled || !notice.text) return;
+  const header = document.getElementById('top');
+  if (!header) return;
+  const bar = document.createElement('div');
+  bar.className = `site-notice-bar notice-${notice.tone || 'gold'}`;
+  const linkHtml = notice.link
+    ? ` <a href="${escapeHtml(notice.link)}" target="_blank" rel="noopener noreferrer" class="notice-link">자세히 보기 ↗</a>`
+    : '';
+  bar.innerHTML = `<div class="container site-notice-inner"><span>📢 ${escapeHtml(notice.text)}${linkHtml}</span></div>`;
+  header.parentNode.insertBefore(bar, header);
+}
+
+function bindGlobalFeatureTracking() {
+  document.addEventListener('click', (e) => {
+    const target = e.target.closest('button, a');
+    if (!target) return;
+
+    if (target.matches('[data-map-mode="weather"], #open-weather-map-btn')) {
+      trackEvent('weather_map', { extra: 'windy_map' });
+    } else if (target.matches('#radar-toggle-btn')) {
+      trackEvent('weather_map', { extra: 'rain_radar' });
+    } else if (target.matches('[data-origin-id], #route-my-location')) {
+      trackEvent('route_calc', { extra: target.textContent.trim() });
+    } else if (target.matches('[data-stream-id], #jump-cctv-btn')) {
+      trackEvent('cctv_watch', { extra: target.textContent.trim().slice(0, 60) });
+    } else if (target.matches('a[href*="map.kakao.com"], a[href*="map.naver.com"]')) {
+      trackEvent('outbound_nav', { extra: target.textContent.trim().slice(0, 60) });
+    } else if (target.matches('input[data-chk-id]')) {
+      trackEvent('checklist_toggle', { extra: target.dataset.chkId || '' });
+    }
+  });
+}
+
 function bootstrap() {
   initThemeToggle();
   initCountdown();
   initManualAdSlots();
+  bindGlobalFeatureTracking();
+
+  // Log initial pageview
+  trackEvent('pageview');
 
   const spotsMap = new Map(spotsData.spots.map((s) => [s.id, s]));
 
-  // 카운트 및 동기화 정보 업데이트
   const countSunrise = document.getElementById('count-sunrise');
   const countSunset = document.getElementById('count-sunset');
   if (countSunrise) countSunrise.textContent = String(spotsData.counts.sunrise);
@@ -182,6 +224,7 @@ function bootstrap() {
   }
 
   let explorer;
+  let initialSpotEventSkipped = false;
   const cctvSection = new CctvSection(cctvData);
   const extrasSection = new ExtrasSection(checklistData);
   const transportSection = new TransportSection({
@@ -203,6 +246,11 @@ function bootstrap() {
       transportSection.setSelectedSpot(spot.id);
       cctvSection.setSelectedSpot(spot);
       extrasSection.updateNearbyForSpot(spot);
+      if (initialSpotEventSkipped) {
+        trackEvent('spot_select', { spotId: spot.id, spotName: spot.name, extra: spot.region });
+      } else {
+        initialSpotEventSkipped = true;
+      }
     },
     onJumpTransport: (spotId) => transportSection.focusSpotGuide(spotId),
     onJumpCctv: (spot) => cctvSection.scrollToSection(spot)
@@ -210,6 +258,27 @@ function bootstrap() {
 
   initIconicTimes(spotsMap, (id, opts) => explorer.selectSpot(id, opts));
   initHeroSearch(spotsData.spots, (id, opts) => explorer.selectSpot(id, opts));
+
+  // Fetch dynamic admin config (GA4 Measurement ID, emergency notice, live CCTV overrides)
+  fetchPublicConfig().then((cfg) => {
+    if (!cfg) return;
+    if (cfg.ga4MeasurementId) {
+      loadGa4Script(cfg.ga4MeasurementId);
+    }
+    if (cfg.notice?.enabled) {
+      renderSiteNotice(cfg.notice);
+    }
+    if (cfg.customLiveStreams && Object.keys(cfg.customLiveStreams).length > 0) {
+      let changed = false;
+      for (const stream of cctvSection.streams) {
+        if (cfg.customLiveStreams[stream.id]) {
+          stream.videoId = cfg.customLiveStreams[stream.id];
+          changed = true;
+        }
+      }
+      if (changed) cctvSection.renderLivePlayer();
+    }
+  });
 }
 
 bootstrap();

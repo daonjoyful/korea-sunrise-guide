@@ -126,6 +126,29 @@ select {
   border-radius: 8px;
 }
 
+.site-notice-bar {
+  padding: 0.55rem 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+.site-notice-bar.notice-gold { background: rgba(245, 158, 11, 0.16); color: var(--accent-bright); }
+.site-notice-bar.notice-coral { background: rgba(251, 113, 133, 0.18); color: #fecdd3; }
+.site-notice-bar.notice-info { background: rgba(56, 189, 248, 0.16); color: #bae6fd; }
+[data-theme="light"] .site-notice-bar { color: #0f172a; }
+.site-notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+.notice-link {
+  text-decoration: underline;
+  font-weight: 800;
+  margin-left: 0.45rem;
+}
+
 .container {
   width: min(1240px, 100% - 2rem);
   margin-inline: auto;
