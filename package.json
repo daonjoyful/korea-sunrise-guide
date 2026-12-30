@@ -1,0 +1,19 @@
+{
+  "name": "korea-sunrise-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "전국 해돋이·해넘이 명소 통합 가이드 원페이지 (기상청 공식 데이터, 교통편, 실시간 CCTV, 일출 관측 날씨)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync:spots": "node scripts/sync-kma-spots.mjs"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

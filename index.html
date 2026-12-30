@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대한민국 해돋이 명소 통합 가이드 | 일출시각 · 교통편 · 실시간 CCTV · 날씨</title>
+  <meta name="description" content="기상청 공식 전국 183개 해돋이·해넘이 명소 일출시각, 인터랙티브 지도, 실시간 날씨·구름 관측 적합도, KTX·버스·주차 교통편, 도로·해안·산악 실시간 CCTV를 한 페이지에서 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="대한민국 해돋이 명소 통합 가이드" />
+  <meta property="og:description" content="기상청 공식 183개 해돋이·해넘이 명소 일출시각, 교통편, 실시간 CCTV 현황, 관측 날씨 통합 원페이지" />
+  <meta name="theme-color" content="#070d1d" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+</head>
+<body>
+  <a class="skip-link" href="#explorer">본문 바로가기</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="대한민국 해돋이 명소 가이드 홈">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span class="brand-text">
+          <strong>해돋이 가이드</strong>
+          <small>KOREA SUNRISE HUB</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 섹션 이동">
+        <a href="#explorer">명소 · 지도</a>
+        <a href="#transport">교통편 정리</a>
+        <a href="#cctv">실시간 CCTV</a>
+        <a href="#extras">준비 · 연계정보</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="theme-toggle" aria-label="다크/라이트 테마 전환" title="테마 전환">
+          <span class="theme-icon-dark" aria-hidden="true">☀</span>
+          <span class="theme-icon-light" aria-hidden="true">☾</span>
+          <span class="theme-label">라이트</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero & Countdown -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="horizon-sun"></div>
+        <div class="horizon-glow"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            기상청 날씨누리 · 한국천문연구원 공식 데이터 183곳 연동
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            대한민국 <span class="text-gradient">해돋이 명소</span><br />
+            일출 · 교통 · CCTV 한눈에
+          </h1>
+
+          <p class="hero-subtitle">
+            전국 <strong>134개 해돋이 명소</strong>와 <strong>49개 해넘이 명소</strong>의 공식 일출·일몰 시각,
+            실시간 운량 기반 관측 적합도, KTX·버스·주차 교통편, 현장·고속도로·국립공원 CCTV를 한 페이지에 모았습니다.
+          </p>
+
+          <!-- Instant Spot Search -->
+          <div class="hero-search-wrap">
+            <label for="hero-search-input" class="sr-only">해돋이·해넘이 명소 빠른 검색</label>
+            <div class="hero-search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                id="hero-search-input"
+                placeholder="명소 또는 지역 검색 (예: 정동진, 호미곶, 간절곶, 아차산, 제주)"
+                autocomplete="off"
+              />
+              <button type="button" class="btn-primary btn-sm" id="hero-search-btn">명소 찾기</button>
+            </div>
+            <div class="hero-search-results" id="hero-search-results" hidden role="listbox" aria-label="빠른 검색 결과"></div>
+          </div>
+
+          <!-- Quick Action CTAs -->
+          <div class="hero-stats" id="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">해돋이 명소</span>
+              <strong class="stat-value">134곳</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">해넘이 명소</span>
+              <strong class="stat-value">49곳</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">대표 교통편</span>
+              <strong class="stat-value">19권역</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">CCTV 허브</span>
+              <strong class="stat-value">13채널</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown & Iconic Sunrise Card -->
+        <aside class="hero-card" aria-label="일출 카운트다운 및 주요 명소 일출 시각">
+          <div class="countdown-box">
+            <div class="countdown-header">
+              <span class="badge badge-gold" id="countdown-badge">새해 첫 일출 카운트다운</span>
+              <span class="countdown-ref" id="countdown-ref">울산 간절곶 07:31 기준</span>
+            </div>
+            <div class="countdown-grid" id="countdown-display" aria-live="polite">
+              <div class="cd-unit"><strong id="cd-days">00</strong><span>일</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><strong id="cd-hours">00</strong><span>시간</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><strong id="cd-mins">00</strong><span>분</span></div>
+              <div class="cd-sep">:</div>
+              <div class="cd-unit"><strong id="cd-secs">00</strong><span>초</span></div>
+            </div>
+            <p class="countdown-note" id="countdown-note">실시간 한국 표준시(KST) 기준 계산 중...</p>
+          </div>
+
+          <div class="iconic-times">
+            <div class="iconic-header">
+              <h2>대표 명소 1월 1일 일출 시각</h2>
+              <span class="muted-xs">클릭 시 상세·지도 이동</span>
+            </div>
+            <div class="iconic-list" id="iconic-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Explorer & Map -->
+    <section class="section" id="explorer" aria-labelledby="explorer-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 · INTERACTIVE EXPLORER</span>
+            <h2 id="explorer-title" class="section-title">전국 해돋이 · 해넘이 명소 탐색 &amp; 지도</h2>
+            <p class="section-desc">
+              기상청 공식 183개 명소를 권역별·일출 빠른 순·내 위치 가까운 순으로 탐색하고, 선택 명소의 실시간 구름량·기온과 길찾기를 바로 확인하세요.
+            </p>
+          </div>
+          <div class="type-switch" role="tablist" aria-label="명소 구분 선택">
+            <button type="button" class="type-tab active" data-type="sunrise" role="tab" aria-selected="true">
+              ☀ 해돋이 명소 <span class="tab-count" id="count-sunrise">134</span>
+            </button>
+            <button type="button" class="type-tab" data-type="sunset" role="tab" aria-selected="false">
+              🌇 해넘이 명소 <span class="tab-count" id="count-sunset">49</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Controls Bar -->
+        <div class="explorer-toolbar">
+          <div class="region-chips" id="region-chips" role="group" aria-label="권역 필터"></div>
+          <div class="toolbar-controls">
+            <div class="control-search">
+              <label for="spot-filter-input" class="sr-only">명소 목록 내 검색</label>
+              <input type="search" id="spot-filter-input" placeholder="목록 내 명소·시군구 필터..." />
+            </div>
+            <label for="spot-sort-select" class="sr-only">정렬 기준</label>
+            <select id="spot-sort-select" class="control-select">
+              <option value="sunrise">일출 빠른 순</option>
+              <option value="name">이름 가나다 순</option>
+              <option value="distance">내 위치 가까운 순</option>
+            </select>
+            <button type="button" class="btn-outline btn-sm" id="locate-btn" title="내 현재 위치 기준으로 가까운 명소 계산">
+              📍 내 위치 기준
+            </button>
+          </div>
+        </div>
+
+        <!-- Master-Detail Layout -->
+        <div class="explorer-grid">
+          <!-- Left: Spot List -->
+          <div class="spot-list-panel">
+            <div class="panel-meta">
+              <span id="spot-result-count">총 134개 명소</span>
+              <span class="muted-xs" id="location-status"></span>
+            </div>
+            <div class="spot-list" id="spot-list" role="list"></div>
+          </div>
+
+          <!-- Right: Map + Selected Spot Detail -->
+          <div class="explorer-main">
+            <div class="map-card">
+              <div class="map-toolbar">
+                <span class="map-title" id="map-caption">전국 해돋이 명소 지도</span>
+                <div class="map-legend">
+                  <span><i class="dot dot-sunrise"></i> 해돋이</span>
+                  <span><i class="dot dot-sunset"></i> 해넘이</span>
+                  <span><i class="dot dot-selected"></i> 선택</span>
+                </div>
+              </div>
+              <div id="sunrise-map" class="map-canvas" role="application" aria-label="전국 해돋이 명소 인터랙티브 지도"></div>
+            </div>
+
+            <!-- Selected Spot Detail Card -->
+            <article class="detail-card" id="spot-detail" aria-live="polite">
+              <!-- Rendered dynamically by explorer.js -->
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Transportation Guide -->
+    <section class="section section-alt" id="transport" aria-labelledby="transport-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 · TRANSPORTATION GUIDE</span>
+            <h2 id="transport-title" class="section-title">해돋이 명소 교통편 총정리</h2>
+            <p class="section-desc">
+              전국 주요 해돋이 명소 19곳의 KTX·열차, 고속·시외버스, 자차·주차장, 도심 대중교통 루트와 연말연시 교통통제 핵심 팁을 정리했습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Booking & Traffic Hubs -->
+        <div class="hub-grid" id="booking-hubs"></div>
+
+        <!-- Corridor & Mode Filters -->
+        <div class="filter-bar">
+          <div class="chip-row" id="corridor-tabs" role="tablist" aria-label="권역별 교통편 필터"></div>
+          <div class="mode-pills" id="transport-mode-tabs" role="group" aria-label="교통수단 강조 필터">
+            <button type="button" class="mode-pill active" data-mode="all">전체 수단</button>
+            <button type="button" class="mode-pill" data-mode="train">🚆 기차·KTX</button>
+            <button type="button" class="mode-pill" data-mode="bus">🚌 고속·시외버스</button>
+            <button type="button" class="mode-pill" data-mode="car">🚗 자차·주차</button>
+            <button type="button" class="mode-pill" data-mode="transit">🚇 도심·연계</button>
+          </div>
+        </div>
+
+        <div class="transport-grid" id="transport-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Live CCTV Status Hub -->
+    <section class="section" id="cctv" aria-labelledby="cctv-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 · LIVE CCTV &amp; TRAFFIC</span>
+            <h2 id="cctv-title" class="section-title">실시간 CCTV 현황 허브</h2>
+            <p class="section-desc">
+              출발 전 수평선 구름·안개·적설 상태와 고속도로·국도 정체를 바로 점검할 수 있는 공식 공공기관 CCTV 및 현장 라이브 채널을 연결했습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Selected Spot Dynamic CCTV Banner -->
+        <div class="selected-context-banner" id="cctv-spot-banner"></div>
+
+        <!-- CCTV Category Filter -->
+        <div class="chip-row" id="cctv-category-tabs" role="tablist" aria-label="CCTV 카테고리"></div>
+
+        <div class="cctv-grid" id="cctv-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Related Info, Timeline, Nearby & Checklist -->
+    <section class="section section-alt" id="extras" aria-labelledby="extras-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 · PREPARATION &amp; RESOURCES</span>
+            <h2 id="extras-title" class="section-title">현장 준비 체크리스트 &amp; 연계 정보</h2>
+            <p class="section-desc">
+              일출 당일 추천 타임라인, 브라우저에 자동 저장되는 준비물 체크리스트, 선택 명소 주변 편의시설 검색, 기상·안전 공식 채널을 활용하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline-grid" id="sunrise-timeline"></div>
+
+        <!-- Two-Column: Checklist + Nearby & Official Resources -->
+        <div class="extras-layout">
+          <!-- Interactive Checklist -->
+          <div class="card checklist-card">
+            <div class="card-head">
+              <div>
+                <h3>🎒 해돋이 준비물 체크리스트</h3>
+                <p class="muted-sm">체크 상태는 이 기기에 자동 저장됩니다.</p>
+              </div>
+              <div class="checklist-actions">
+                <span class="progress-badge" id="checklist-progress">0 / 10 완료</span>
+                <button type="button" class="btn-ghost btn-xs" id="checklist-reset">초기화</button>
+              </div>
+            </div>
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div class="progress-bar-fill" id="checklist-bar" style="width: 0%"></div>
+            </div>
+            <div id="checklist-groups" class="checklist-groups"></div>
+          </div>
+
+          <!-- Right Column: Nearby Quick Search + Official Links -->
+          <div class="extras-side">
+            <div class="card nearby-card">
+              <div class="card-head">
+                <div>
+                  <h3>🧭 선택 명소 주변 바로 찾기</h3>
+                  <p class="muted-sm" id="nearby-spot-label">현재 선택 명소 기준 지도 검색</p>
+                </div>
+              </div>
+              <div class="nearby-grid" id="nearby-links"></div>
+            </div>
+
+            <div class="card resources-card">
+              <div class="card-head">
+                <div>
+                  <h3>🔗 기상 · 천문 · 안전 공식 연계</h3>
+                  <p class="muted-sm">출발 전 특보·미세먼지·입산통제·물때표 확인</p>
+                </div>
+              </div>
+              <div class="resource-list" id="related-resources"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">☀ 대한민국 해돋이 명소 통합 가이드</strong>
+        <p class="footer-meta">
+          일출·일몰 명소 데이터 출처: <a href="https://www.weather.go.kr/w/special/sunrise/sunrise-place.do" target="_blank" rel="noopener noreferrer">기상청 날씨누리 · 한국천문연구원</a>
+          · 실시간 기상·운량 데이터: <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        </p>
+        <p class="footer-meta" id="data-synced-info">데이터 동기화 기준 확인 중...</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/daonjoyful/korea-sunrise-guide" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

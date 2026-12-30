@@ -1,0 +1,76 @@
+{
+  "checklistGroups": [
+    {
+      "id": "warmth",
+      "title": "방한 · 체온 유지",
+      "items": [
+        { "id": "chk-hotpack", "label": "붙이는 핫팩 + 손난로 핫팩 (여유분 3~4개)" },
+        { "id": "chk-windproof", "label": "방풍 패딩 · 목도리 · 귀마개 · 방한 장갑" },
+        { "id": "chk-thermos", "label": "보온병 (따뜻한 차·물) & 간식" },
+        { "id": "chk-mat", "label": "접이식 방석 또는 방한 담요 (대기 시간용)" }
+      ]
+    },
+    {
+      "id": "photo",
+      "title": "촬영 · 배터리 대비",
+      "items": [
+        { "id": "chk-powerbank", "label": "대용량 보조배터리 (저온 방전 대비 주머니 보관)" },
+        { "id": "chk-tripod", "label": "경량 삼각대 · 스마트폰 거치대" },
+        { "id": "chk-lens", "label": "렌즈 클리너 (바닷바람 염분·결로 닦기)" }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "이동 · 안전 (산악/야간)",
+      "items": [
+        { "id": "chk-lantern", "label": "헤드랜턴 또는 손전등 (새벽 어두운 길·산행 필수)" },
+        { "id": "chk-crampons", "label": "아이젠 · 등산화 · 등산스틱 (산악 명소 방문 시)" },
+        { "id": "chk-offline", "label": "기상특보·입산통제·교통통제 출발 전 최종 확인" }
+      ]
+    }
+  ],
+  "relatedLinks": [
+    {
+      "badge": "기상청 공식",
+      "title": "기상청 해돋이·해넘이 명소 안내",
+      "desc": "전국 183개 공식 명소 일출·일몰 시각 및 동네예보 원본 페이지",
+      "url": "https://www.weather.go.kr/w/special/sunrise/sunrise-place.do"
+    },
+    {
+      "badge": "기상청 예보",
+      "title": "해돋이 특집 예보요약 · 육상/바다예보",
+      "desc": "연말연시 전국 하늘상태, 강수, 한파, 풍랑 특보 종합 요약",
+      "url": "https://www.weather.go.kr/w/special/sunrise/index.do"
+    },
+    {
+      "badge": "천문 계산",
+      "title": "한국천문연구원 일출·일몰 시각 계산",
+      "desc": "원하는 날짜와 시군구별 정밀 천문 박명·일출·남중·일몰 시각 조회",
+      "url": "https://astro.kasi.re.kr/life/pageView/6"
+    },
+    {
+      "badge": "대기질",
+      "title": "에어코리아 실시간 미세먼지 · 시정",
+      "desc": "수평선 가시거리와 직결되는 초미세먼지(PM2.5)·대기질 예보 확인",
+      "url": "https://www.airkorea.or.kr"
+    },
+    {
+      "badge": "산악 안전",
+      "title": "국립공원 탐방로 통제 정보",
+      "desc": "기상특보·폭설에 따른 설악·지리·태백·덕유·북한산 입산 통제 실시간 조회",
+      "url": "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000174"
+    },
+    {
+      "badge": "해상·조석",
+      "title": "국립해양조사원 물때표 · 해양예보",
+      "desc": "서해·남해 갯벌/방파제 인근 만조·간조 시각 및 해수욕장 안전 확인",
+      "url": "https://www.khoa.go.kr/sws/main.do"
+    }
+  ],
+  "timeline": [
+    { "offset": "일출 90~60분 전", "title": "현장 도착 · 주차 완료", "desc": "주요 명소(호미곶·간절곶·정동진·향일암)는 1시간 전 만차 및 통제가 시작됩니다." },
+    { "offset": "일출 35~25분 전", "title": "시민박명 · 여명 시작", "desc": "수평선이 붉게 물들고 골든아워 여명이 가장 아름다운 촬영 시간대입니다." },
+    { "offset": "일출 10분 전", "title": "수평선 운량 확인 · 자리 고정", "desc": "해 뜨는 방위(동남동 약 115~118°)를 확인하고 노출을 미리 고정합니다." },
+    { "offset": "일출 직후 ~ +40분", "title": "귀가 정체 분산 팁", "desc": "일출 직후 30분은 주차장 출차 정체가 극심하므로 인근 카페·아침 식사 후 이동이 훨씬 빠릅니다." }
+  ]
+}

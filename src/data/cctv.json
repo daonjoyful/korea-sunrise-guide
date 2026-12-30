@@ -1,0 +1,172 @@
+{
+  "categories": [
+    { "id": "all", "label": "전체 CCTV" },
+    { "id": "coastal", "label": "해안·명소 현장" },
+    { "id": "highway", "label": "고속도로·국도" },
+    { "id": "mountain", "label": "산악·국립공원" }
+  ],
+  "items": [
+    {
+      "id": "cctv-its-nationwide",
+      "category": "highway",
+      "region": "전국",
+      "title": "국가교통정보센터 (ITS) 실시간 CCTV 지도",
+      "provider": "국토교통부 ITS",
+      "statusLabel": "24시간 실시간 지도",
+      "desc": "전국 고속도로·국도 CCTV를 지도에서 클릭해 실시간 영상과 돌발·정체 구간을 바로 확인합니다.",
+      "tags": ["고속도로", "국도", "실시간 영상", "정체구간"],
+      "url": "https://www.its.go.kr/map/cctv",
+      "spotIds": []
+    },
+    {
+      "id": "cctv-roadplus",
+      "category": "highway",
+      "region": "전국 고속도로",
+      "title": "한국도로공사 로드플러스 (고속도로 CCTV)",
+      "provider": "한국도로공사",
+      "statusLabel": "실시간 소통·영상",
+      "desc": "영동선·서울양양선·동해선·경부선·서해안선·남해선 주요 IC 및 터널 부근 CCTV와 소요시간을 제공합니다.",
+      "tags": ["영동선", "서울양양선", "동해선", "서해안선"],
+      "url": "https://www.roadplus.co.kr/main/main.do",
+      "spotIds": ["1000011", "1000010", "1000006", "1000056", "1000089", "1000070"]
+    },
+    {
+      "id": "cctv-utic",
+      "category": "highway",
+      "region": "전국 주요 도시",
+      "title": "경찰청 도시교통정보센터 (UTIC) CCTV",
+      "provider": "경찰청 UTIC",
+      "statusLabel": "도심 교차로·통제",
+      "desc": "서울·부산·울산·강릉·포항·여수 등 시내 진입로 교통 통제, 혼잡도 및 교차로 실시간 CCTV를 확인합니다.",
+      "tags": ["도심 CCTV", "교통통제", "사고·공사"],
+      "url": "https://www.utic.go.kr/map/map.do?menu=cctv",
+      "spotIds": ["1000096", "1000099", "1000103", "1000084", "1000087"]
+    },
+    {
+      "id": "cctv-khoa-ocean",
+      "category": "coastal",
+      "region": "동·서·남해 연안",
+      "title": "국립해양조사원 연안 실시간 CCTV (바다누리)",
+      "provider": "해양수산부 국립해양조사원",
+      "statusLabel": "연안 기상·파고",
+      "desc": "동해·남해·서해 주요 해수욕장 및 연안 조위관측소의 실시간 해상 시야, 구름, 너울 상태를 확인합니다.",
+      "tags": ["해수욕장", "연안 시정", "파고·수온"],
+      "url": "https://www.khoa.go.kr/oceangrid/khoa/koofs.do",
+      "spotIds": ["1000010", "1000006", "1000084", "1000056"]
+    },
+    {
+      "id": "cctv-gangneung",
+      "category": "coastal",
+      "region": "강원 강릉 (정동진·경포)",
+      "title": "강릉시 관광·해변 실시간 CCTV (정동진·경포·안목)",
+      "provider": "강릉시청 / 강원도",
+      "statusLabel": "현장 구름·인파 확인",
+      "desc": "정동진, 경포해변, 안목해변 등 강릉 주요 해돋이 해변의 실시간 기상과 현장 혼잡도를 조회합니다.",
+      "tags": ["정동진", "경포해수욕장", "안목해변"],
+      "url": "https://www.gn.go.kr/tour/index.do",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%EA%B0%95%EB%A6%89+%EC%A0%95%EB%8F%99%EC%A7%84+%EA%B2%BD%ED%8F%AC+%EC%8B%A4%EC%8B%9C%EA%B0%84+CCTV+%EB%9D%BC%EC%9D%B4%EB%B8%8C&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000011", "1000010"]
+    },
+    {
+      "id": "cctv-sokcho",
+      "category": "coastal",
+      "region": "강원 속초·고성·양양",
+      "title": "속초·동해북부 해변 실시간 라이브 & 교통 CCTV",
+      "provider": "속초시 / 유튜브 라이브",
+      "statusLabel": "라이브 스트림 검색",
+      "desc": "속초해수욕장·영금정·낙산해변 방면 실시간 라이브 영상과 7번 국도 해안도로 상황을 확인합니다.",
+      "tags": ["속초해수욕장", "낙산", "대포항"],
+      "url": "https://www.sokchotour.com",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%EC%86%8D%EC%B4%88+%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5+%EC%8B%A4%EC%8B%9C%EA%B0%84+CCTV+%EB%9D%BC%EC%9D%B4%EB%B8%8C&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000006", "1000007", "1000017"]
+    },
+    {
+      "id": "cctv-pohang-homigot",
+      "category": "coastal",
+      "region": "경북 포항 (호미곶)",
+      "title": "포항 호미곶 · 영일대 해맞이 실시간 현황",
+      "provider": "포항시 / 교통정보센터",
+      "statusLabel": "호미곶·구룡포권",
+      "desc": "호미곶 해맞이광장, 구룡포 진입로, 영일대해수욕장 일대의 실시간 교통 및 현장 라이브를 확인합니다.",
+      "tags": ["호미곶", "상생의 손", "구룡포"],
+      "url": "https://its.pohang.go.kr",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%ED%8F%AC%ED%95%AD+%ED%98%B8%EB%AF%B8%EA%B3%B6+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EB%9D%BC%EC%9D%B4%EB%B8%8C+CCTV&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000056", "1000057"]
+    },
+    {
+      "id": "cctv-ulsan-ganjeolgot",
+      "category": "coastal",
+      "region": "울산 (간절곶·대왕암)",
+      "title": "울산 교통정보센터 & 간절곶·대왕암 실시간 CCTV",
+      "provider": "울산광역시 ITS",
+      "statusLabel": "간절곶·진하·대왕암",
+      "desc": "울주 간절곶 해맞이공원 진입로, 진하해수욕장, 동구 대왕암공원 인근 교통 및 현장 시야를 확인합니다.",
+      "tags": ["간절곶", "대왕암공원", "울산 ITS"],
+      "url": "https://its.ulsan.kr",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%EC%9A%B8%EC%82%B0+%EA%B0%84%EC%A0%88%EA%B3%B6+%EC%8B%A4%EC%8B%9C%EA%B0%84+%EB%9D%BC%EC%9D%B4%EB%B8%8C+CCTV&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000089", "1000091", "1000090"]
+    },
+    {
+      "id": "cctv-busan-haeundae",
+      "category": "coastal",
+      "region": "부산 (해운대·광안리)",
+      "title": "부산 교통정보서비스센터 & 해운대·광안리 CCTV",
+      "provider": "부산광역시 ITS",
+      "statusLabel": "해운대·광안대교",
+      "desc": "해운대해수욕장, 광안대교, 태종대, 다대포 일대의 실시간 해안 기상과 교량 교통 상황을 제공합니다.",
+      "tags": ["해운대", "광안대교", "다대포"],
+      "url": "https://its.busan.go.kr",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%EB%B6%80%EC%82%B0+%ED%95%B4%EC%9A%B4%EB%8C%80+%EA%B4%91%EC%95%88%EB%A6%AC+%EC%8B%A4%EC%8B%9C%EA%B0%84+CCTV+%EB%9D%BC%EC%9D%B4%EB%B8%8C&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000084", "1000087", "1000088"]
+    },
+    {
+      "id": "cctv-jeju",
+      "category": "coastal",
+      "region": "제주 (성산·섭지코지·한라산)",
+      "title": "제주도청 · 제주 ITS 실시간 CCTV (성산·한라산)",
+      "provider": "제주특별자치도 ITS",
+      "statusLabel": "해안·산간도로 실시간",
+      "desc": "성산일출봉·섭지코지 방면 해안도로와 5·16도로, 1100도로 등 한라산 결빙·적설 실시간 CCTV를 제공합니다.",
+      "tags": ["성산일출봉", "섭지코지", "한라산 적설"],
+      "url": "https://www.jejuits.go.kr/jido/mainView.do",
+      "youtubeSearch": "https://www.youtube.com/results?search_query=%EC%A0%9C%EC%A3%BC+%EC%84%B1%EC%82%B0%EC%9D%BC%EC%B6%9C%EB%B4%89+%ED%95%9C%EB%9D%BC%EC%82%B0+%EC%8B%A4%EC%8B%9C%EA%B0%84+CCTV&sp=EgJAAQ%253D%253D",
+      "spotIds": ["1000123", "1000124", "1000125", "1000126"]
+    },
+    {
+      "id": "cctv-knps-mountain",
+      "category": "mountain",
+      "region": "전국 주요 국립공원",
+      "title": "국립공원공단 실시간 정상·탐방로 CCTV",
+      "provider": "국립공원공단 (KNPS)",
+      "statusLabel": "설악·지리·태백·덕유·북한산",
+      "desc": "설악산 대청봉·권금성, 지리산 천왕봉, 태백산 천제단, 덕유산 향적봉, 북한산 백운대의 실시간 적설·운해 영상.",
+      "tags": ["설악산", "태백산", "지리산", "덕유산", "북한산"],
+      "url": "https://www.knps.or.kr/portal/main/contents.do?menuNo=7020020",
+      "spotIds": ["1000024", "1000026", "1000077", "1000117", "1000102"]
+    },
+    {
+      "id": "cctv-hallasan",
+      "category": "mountain",
+      "region": "제주 한라산",
+      "title": "한라산 국립공원 실시간 CCTV (백록담·윗세오름·어리목)",
+      "provider": "한라산국립공원관리소",
+      "statusLabel": "탐방로 통제·적설",
+      "desc": "한라산 백록담·성판악·관음사·어리목 코스의 실시간 시정, 적설량, 탐방 가능 여부를 바로 확인합니다.",
+      "tags": ["한라산", "백록담", "입산통제"],
+      "url": "https://www.jeju.go.kr/hallasan/info/info/realtime.htm",
+      "spotIds": ["1000125"]
+    },
+    {
+      "id": "cctv-seoul-topis",
+      "category": "highway",
+      "region": "서울·수도권",
+      "title": "서울 TOPIS 실시간 교통 · 한강교량 CCTV",
+      "provider": "서울특별시 TOPIS",
+      "statusLabel": "강변북로·올림픽대로",
+      "desc": "아차산·하늘공원·남산·응봉산 이동 시 한강 교량, 강변북로, 올림픽대로 실시간 CCTV와 돌발 정보를 확인합니다.",
+      "tags": ["서울 도심", "올림픽대로", "강변북로"],
+      "url": "https://topis.seoul.go.kr/map/openCctvMap.do",
+      "spotIds": ["1000096", "1000099", "1000100", "1000103", "1000108"]
+    }
+  ]
+}
