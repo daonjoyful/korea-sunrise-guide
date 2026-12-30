@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>대한민국 해돋이 명소 통합 가이드 | 일출시각 · 교통편 · 실시간 CCTV</title>
+    <link>https://sunrise.dailylife137.com/</link>
+    <description>기상청 공식 전국 183개 해돋이·해넘이 명소 일출시각, 인터랙티브 지도, 실시간 운량·기온 관측 적합도, KTX·버스·주차 교통편, 고속도로·해안·국립공원 실시간 CCTV 통합 가이드</description>
+    <language>ko</language>
+    <lastBuildDate>Wed, 30 Dec 2026 14:30:00 +0900</lastBuildDate>
+    <atom:link href="https://sunrise.dailylife137.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>전국 183개 해돋이·해넘이 명소 일출시각 · 교통편 · 실시간 CCTV 통합 가이드</title>
+      <link>https://sunrise.dailylife137.com/</link>
+      <guid isPermaLink="true">https://sunrise.dailylife137.com/</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0900</pubDate>
+      <description>기상청 날씨누리·한국천문연구원 공식 134개 해돋이 명소와 49개 해넘이 명소 일출·일몰 시각표, 실시간 운량 관측 적합도, 정동진·호미곶·간절곶·해운대·향일암·아차산 등 19개 권역 교통편, 실시간 도로·해안·국립공원 CCTV를 한눈에 확인하세요.</description>
+    </item>
+    <item>
+      <title>대한민국 해돋이 명소 통합 가이드 소개 및 공식 데이터 출처 안내</title>
+      <link>https://sunrise.dailylife137.com/about</link>
+      <guid isPermaLink="true">https://sunrise.dailylife137.com/about</guid>
+      <pubDate>Wed, 30 Dec 2026 13:50:00 +0900</pubDate>
+      <description>기상청 날씨누리, 한국천문연구원, Open-Meteo, 국가교통정보센터(ITS), 한국도로공사 로드플러스, 국립공원공단 공식 연계 안내입니다.</description>
+    </item>
+    <item>
+      <title>개인정보처리방침 | 대한민국 해돋이 명소 통합 가이드</title>
+      <link>https://sunrise.dailylife137.com/privacy</link>
+      <guid isPermaLink="true">https://sunrise.dailylife137.com/privacy</guid>
+      <pubDate>Wed, 30 Dec 2026 13:45:00 +0900</pubDate>
+      <description>sunrise.dailylife137.com 개인정보처리방침 및 쿠키 이용 안내입니다.</description>
+    </item>
+  </channel>
+</rss>
