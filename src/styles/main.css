@@ -1396,6 +1396,110 @@ select {
   color: var(--text-muted);
 }
 
+/* Editorial & FAQ Section */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.35rem;
+}
+.editorial-card h3 {
+  margin: 0.65rem 0 0.6rem;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.38;
+}
+.editorial-card p {
+  margin: 0 0 0.7rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+.editorial-card p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.95rem 1.15rem;
+}
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.96rem;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+.faq-item[open] summary::after {
+  content: '−';
+}
+.faq-item p {
+  margin: 0.75rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+/* Policy / About Pages */
+.policy-container {
+  max-width: 840px;
+}
+.policy-article {
+  margin-top: 1.5rem;
+  padding: 1.75rem;
+}
+.policy-article h2 {
+  margin: 1.45rem 0 0.55rem;
+  font-size: 1.14rem;
+  color: var(--accent-bright);
+}
+.policy-article h2:first-child {
+  margin-top: 0;
+}
+.policy-article p,
+.policy-article li {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.72;
+}
+.policy-article ul {
+  padding-left: 1.25rem;
+  margin: 0.45rem 0 0.85rem;
+}
+.policy-article a {
+  color: var(--accent-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.policy-article code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-size: 0.85em;
+}
+
 /* Footer */
 .site-footer {
   padding: 2.3rem 0;
@@ -1427,6 +1531,7 @@ select {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
+  flex-wrap: wrap;
 }
 .footer-links a:hover {
   color: var(--accent-bright);
@@ -1441,6 +1546,7 @@ select {
   .cctv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .extras-layout { grid-template-columns: 1fr; }
+  .editorial-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
